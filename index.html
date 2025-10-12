@@ -1,33 +1,62 @@
 <!DOCTYPE html>
-<html>
-    <head lang="en">
+<html lang="en">
+    <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title>Typing Game</title>
+        <title>Modern Typing Game</title>
         <link rel="stylesheet" href="style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
     </head>
     <body>
-        <div class="page">
-            <div class="game-container">
-                <div class="start"><button>Start</button></div>
-                <h1>Typing Speed Game</h1>
-                <div class="choose-level">
-                    <button value="easy" data-num="0">Easy</button>
-                    <button value="normal" data-num="1"> Normal</button>
-                    <button value="hard" data-num="2">Hard</button>
+        <div class="wrapper">
+            <header class="game-header">
+                <h1>Typing Speed Test</h1>
+            </header>
+            
+            <main class="game-container">
+                <div class="overlay start-screen">
+                    <h2 class="overlay-title">Improve Your Typing!</h2>
+                    <p class="overlay-text">Select a difficulty level to begin.</p>
+                    <div class="choose-level">
+                        <button value="easy" data-num="0" data-seconds="6">Easy (6s)</button>
+                        <button value="normal" data-num="1" data-seconds="4">Normal (4s)</button>
+                        <button value="hard" data-num="2" data-seconds="2">Hard (2s)</button>
+                    </div>
                 </div>
-                <h2 class="level-msg"></h2>
-                <div class="word"></div>
-                <input type="text">
-                <div class="all-words"></div>
+
+                <div class="level-msg-box">
+                    <p class="level-msg">Select a level to start.</p>
+                </div>
+                
+                <div class="word-area">
+                    <div class="word"></div>
+                </div>
+                
+                <input type="text" placeholder="Start typing here...">
+                
+                <div class="all-words">
+                    </div>
+                
                 <div class="timer-score">
-                    <div class="score"><div></div><p></p></div>
-                    <div class="timer"><p></p><div></div></div>
+                    <div class="score">
+                        Score: <span class="score-current">0</span> / <span class="score-total">0</span>
+                    </div>
+                    <div class="timer">
+                        Time: <span class="timer-value">0</span>s
+                    </div>
                 </div>
-                <div class="game-over"></div>
-                <div class="success"></div>
-            </div>
+                
+                <div class="message-box">
+                    <p class="game-result"></p>
+                    <button class="try-again-btn hidden">Try Again</button>
+                </div>
+            </main>
+            
+            <footer class="game-footer">
+                </footer>
         </div>
         <script src="./typing.js"></script>
     </body>

@@ -1,159 +1,241 @@
-*{
+/*
+ * MODERN TYPING GAME STYLES
+ */
+:root {
+    --color-dark-bg: #1c2128;
+    --color-container-bg: #272c35;
+    --color-text-primary: #e0e6ed;
+    --color-accent-blue: #40a0ff;
+    --color-success-green: #4caf50;
+    --color-danger-red: #f44336;
+    --color-word-text: #fff;
+    --color-input-border: #5d6673;
+}
+
+* {
     box-sizing: border-box;
     padding: 0;
     margin: 0;
+    font-family: 'Roboto Mono', monospace; /* Monospace font is great for typing */
 }
-.page{
-    background-color: #eee;
-    height: 100vh;
-    width: 100vw;
+
+body {
+    background-color: var(--color-dark-bg);
+    color: var(--color-text-primary);
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
 }
-.page .start{
-    position: absolute;
+
+.wrapper {
     width: 100%;
-    height: 100%;
-    background-color: rgba(255, 255, 255, 0.233);
-    z-index: 12;
+    max-width: 700px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-radius: 12px;
+    overflow: hidden;
 }
-.page .level-message{
+
+/* --- Header --- */
+.game-header {
+    background-color: var(--color-accent-blue);
+    padding: 20px;
+    text-align: center;
+}
+
+.game-header h1 {
+    font-size: 1.8rem;
+    color: white;
+}
+
+/* --- Game Container & Overlays --- */
+.game-container {
+    background-color: var(--color-container-bg);
+    padding: 30px;
+    position: relative;
+    text-align: center;
+}
+
+.overlay {
     position: absolute;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(255, 255, 255, 0.26);
-    z-index: 10;
     top: 0;
     left: 0;
-    
-}
-.page .level-message button{
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background-color: #2698f5;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
-.page .start button{
-    border: none;
-    padding: 10px 20px;
-    font-size: 25px;
-    background-color: #2698f5;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: white;
-    cursor: pointer;
-    border-radius: 5px;
-}
-.page .game-container{
-    width: 500px;
-    margin: auto;
-    text-align: center;
-    position: relative;
-}
-@media(max-width: 767px){
-    .page .game-container{
-        width: 300px;
-    }
-}
-@media(max-width: 320px){
-    .page .game-container{
-        max-width: 220px;
-    }
-}
-.page .game-container h1{
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85); /* Darker overlay */
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     padding: 20px;
-    background-color: #45a6f7;
-    color: white;
-    margin-bottom: 5px;
 }
-.page .game-container h2{
-    background-color: white;
-    padding: 10px;
 
+.overlay-title {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: var(--color-accent-blue);
 }
-.page .game-container .word{
-    font-size: 40px;
-    padding: 20px;
-    color: #1ab8f9;
+
+.overlay-text {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
 }
-.page .game-container input{
+
+/* --- Level Buttons --- */
+.choose-level {
+    display: flex;
+    gap: 15px;
+}
+
+.choose-level button, .try-again-btn {
+    border: none;
+    padding: 12px 25px;
+    font-size: 1rem;
+    background-color: var(--color-accent-blue);
+    color: white;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.choose-level button:hover, .try-again-btn:hover {
+    background-color: #3182ce; /* Slightly darker blue on hover */
+    transform: translateY(-2px);
+}
+
+/* --- Game Messages & Display --- */
+.level-msg-box {
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: rgba(64, 160, 255, 0.1);
+    border-radius: 6px;
+}
+
+.word-area {
+    min-height: 80px; /* Ensure space even when empty */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.word {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--color-word-text);
+    text-shadow: 0 0 10px rgba(64, 160, 255, 0.5);
+    letter-spacing: 2px;
+}
+
+/* --- Input Field --- */
+input[type="text"] {
     width: 100%;
     text-align: center;
-    caret-color: #2698f5;
-    border: 2px solid #2698f5;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 2px solid var(--color-input-border);
+    background-color: var(--color-dark-bg);
+    color: var(--color-text-primary);
     outline: none;
-    padding: 10px;
-    border-radius: 5px;
-    font-weight: bold;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    caret-color: var(--color-accent-blue);
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
-.page .game-container .all-words{
+
+input[type="text"]:focus {
+    border-color: var(--color-accent-blue);
+    box-shadow: 0 0 10px rgba(64, 160, 255, 0.5);
+}
+
+/* --- Hidden Words (Next Words) --- */
+.all-words {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     padding: 10px;
-    gap:10px;
-    margin-top: 10px;
+    gap: 8px;
+    max-height: 100px; /* Constrain height */
+    overflow-y: auto; /* Scroll if necessary */
+    border-top: 1px solid var(--color-input-border);
+    padding-top: 20px;
+    margin-bottom: 20px;
 }
-.page .game-container .timer-score{
+
+.all-words span {
+    padding: 4px 8px;
+    background-color: var(--color-input-border);
+    color: #c4c4c4;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+/* --- Score & Timer --- */
+.timer-score {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px;
+    padding: 15px;
+    background-color: var(--color-dark-bg);
+    border-radius: 8px;
 }
-.page .game-container .score{
-    display: flex;
-    gap: 2px;
-}
-.page .game-container .timer{
-    display: flex;
-    gap: 2px;
-}
-.page .game-over{
-    font-size: 25px;
-    color: red;
-    text-align: center;
-    margin: 10px 0;
-    padding: 5px;
-    font-weight: bold;
-}
-.page .success{
-    font-size: 25px;
-    color: #1ab8f9;
-    text-align: center;
-    margin: 10px 0;
-    padding: 5px;
-    font-weight: bold;
 
+.score, .timer {
+    font-size: 1.1rem;
+    font-weight: 700;
 }
-.page .choose-level{
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    margin: 10px 0;
+
+.score-current, .timer-value {
+    color: var(--color-accent-blue);
+    font-size: 1.2rem;
+    margin-left: 5px;
 }
-.page .choose-level button{
-    border: none;
-    background-color: #2698f5;
-    color: white;
-    margin: 10px 0;
-    padding: 5px 10px;
-    cursor: pointer;
+
+/* --- Game Result Messages --- */
+.message-box {
+    margin-top: 20px;
 }
-.page span{
-    background-color: #1ab8f9;
-    color: white;
-    padding: 5px;
+
+.game-result {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
 }
-.page .try-again{
-    border: none;
-    padding: 5px 10px;
-    background-color: #45a6f7;
-    color: white;
-    border-radius: 5px;
-    cursor: pointer;
+
+.game-result.game-over-msg {
+    color: var(--color-danger-red);
+}
+
+.game-result.success-msg {
+    color: var(--color-success-green);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- Media Queries for Responsiveness --- */
+@media (max-width: 550px) {
+    .game-container {
+        padding: 20px;
+    }
+
+    .game-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .word {
+        font-size: 2.5rem;
+    }
+
+    .choose-level {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .choose-level button {
+        width: 100%;
+    }
 }

@@ -1,164 +1,150 @@
-// Elements
-let gameContainer = document.querySelector(".game-container")
-let levelMsg = document.querySelector(".level-msg");
-let word = document.querySelector(".word");
-let input = document.querySelector("input");
-let allWords = document.querySelector(".all-words");
-let score = document.querySelector(".score");
-let scoreDiv = document.querySelector(".score div")
-let scoreP = document.querySelector(".score p")
-let timer = document.querySelector(".timer");
-let timerDiv = document.querySelector(".timer div")
-let timerP = document.querySelector(".timer p")
-let gameOver = document.querySelector(".game-over");
-let buttonsLevel = document.querySelectorAll("button");
-let chooseLevel = document.querySelector(".choose-level");
-let success = document.querySelector(".success");
-let start = document.querySelector(".start");
-let startButton = document.querySelector(".start button");
+// --- Elements ---
+const gameContainer = document.querySelector(".game-container");
+const startScreen = document.querySelector(".start-screen");
+const levelMsg = document.querySelector(".level-msg");
+const wordDisplay = document.querySelector(".word");
+const inputField = document.querySelector("input[type='text']");
+const allWordsContainer = document.querySelector(".all-words");
+const scoreCurrent = document.querySelector(".score-current");
+const scoreTotal = document.querySelector(".score-total");
+const timerValue = document.querySelector(".timer-value");
+const resultMessage = document.querySelector(".game-result");
+const tryAgainBtn = document.querySelector(".try-again-btn");
+const levelButtons = document.querySelectorAll(".choose-level button");
 
-document.querySelector(".try-again") && document.querySelector(".try-again").remove()
+// --- Game Variables ---
+let seconds = 0;
+let score = 0;
+let arrOfWords = [
+    "Hello", "Welcome", "Bootstrap", "Tailwind", "Python", "Html", "CSS", 
+    "React", "Redux", "Node", "JavaScript", "Function", "Variable", "Async", 
+    "Promise", "Debug", "Server", "Client", "Markup", "Styles", "Logic",
+    "Algorithm", "Testing", "Deployment", "Refactor", "Modernize", "Enhance"
+];
+let wordsCopy = [...arrOfWords]; // A copy to modify during the game
+let currentWordIndex = 0;
+let countDownInterval;
 
-startButton.addEventListener("click", function () {
-  start.remove();
-  
-  // Choose Level Message
-  let ChooseLevelMessage = document.createElement("div");
-  let buttonLevelMessage = document.createElement("button"); 
-  gameContainer.appendChild(ChooseLevelMessage);
-  ChooseLevelMessage.appendChild(buttonLevelMessage);
-  buttonLevelMessage.textContent = "Choose A Level";
-  ChooseLevelMessage.className = "level-message"
-  buttonLevelMessage.onclick = function(){
-    ChooseLevelMessage.remove()
-  }
-  // Public Variables
-  let seconds;
-  let index;
-
-  // Game Levels
-  let levels = {
-    easy: "6",
-    normal: "4",
-    hard: "2",
-  };
-
- 
-  // Choose A Level
-  Array.from(buttonsLevel).forEach((button) => {
-    button.addEventListener("click", function () {
-      seconds = levels[`${button.value}`];
-      index = parseInt(button.dataset.num);
-      timerDiv.textContent = seconds;
-      gameStructure();
-      chooseLevel.remove();
-      input.focus();
-
-      // Array Of Words
-      let arrOfWords = [
-        "Hello",
-        "Welcome",
-        "Bootstrap",
-        "Tailwind",
-        "Python",
-        "Html",
-        "CSS",
-        "React",
-        "JSX",
-        "PHP",
-        "Next",
-        "Node",
-        "JavaScript",
-        "Try",
-        "Basics",
-        "Rules",
-        "Done",
-        "Practice",
-        "Code",
-        "Binary",
-      ];
-      success.textContent = `Congratulations You Have Done ${arrOfWords.length} from ${arrOfWords.length}`;
-      success.style.opacity = 0;
-      input.onpaste = function () {
-        alert("What ? ");
-        return false;
-      };
-
-      // Level Content Function
-      function gameStructure() {
-        let spanSeconds = document.createElement("span");
-        spanSeconds.textContent = seconds;
-        levelMsg.textContent = `You Are In (${
-          Object.keys(levels)[index][0].toUpperCase() +
-          Object.keys(levels)[index].slice(1)
-        }) Level With (${spanSeconds.textContent}) Seconds`;
-      }
-
-      for (let i = 0; i < arrOfWords.length; i++) {
-        let spans = document.createElement("span");
-        spans.textContent = arrOfWords[i];
-        allWords.appendChild(spans);
-      }
-      let allWordSpans = document.querySelectorAll(".all-words span");
-
-      // Countdown Timer
-      timerDiv.textContent = seconds;
-      timerP.textContent = `Seconds Remaining: `
-      scoreDiv.textContent = 0;
-      scoreP.textContent = ` / ${arrOfWords.length}`
-      let randomNumber = 1;
-
-      let countDownTimer = setInterval(countDown, 1000);
-      function countDown() {
-        word.textContent = arrOfWords[randomNumber];
-        timerDiv.textContent--;
-        if (word.textContent === "") {
-          success.style.opacity = 1;
-          let tryAgain = document.createElement("button")
-              tryAgain.textContent = "Try Again"
-              tryAgain.className = "try-again"
-              gameContainer.appendChild(tryAgain)
-              tryAgain.onclick = function(){
-                location.reload()
-              }
-          clearInterval(countDownTimer);
-          timerDiv.textContent = 0;
-        } else {
-          if (timerDiv.textContent === "0") {
-            arrOfWords.splice(randomNumber, 1);
-            if (input.value === word.textContent) {
-              scoreDiv.textContent++;
-              Array.from(allWordSpans).forEach((span) => {
-                if (span.textContent === word.textContent) {
-                  span.remove();
-                }
-              });
-              if (word.textContent === "") {
-                timer.textContent = "";
-                
-              } else {
-                timerDiv.textContent = seconds;
-                timerP =  `Seconds Remaining: `
-              }
-            } else {
-              clearInterval(countDownTimer);
-              gameOver.textContent = "Game Over";
-              let tryAgain = document.createElement("button")
-              tryAgain.textContent = "Try Again"
-              tryAgain.className = "try-again"
-              gameContainer.appendChild(tryAgain)
-              tryAgain.onclick = function(){
-                location.reload()
-              }
-              timer.textContent = 0;
-              chooseLevel.remove();
-            }
-            input.value = "";
-            randomNumber = Math.floor(Math.random() * arrOfWords.length);
-            gameStructure();
-          }
-        }
-      }
+// --- Initialization ---
+function init() {
+    scoreTotal.textContent = wordsCopy.length;
+    inputField.setAttribute("disabled", true);
+    inputField.value = "";
+    inputField.onpaste = () => false; // Prevent pasting
+    tryAgainBtn.addEventListener("click", () => location.reload());
+    
+    // Attach listeners to level buttons
+    levelButtons.forEach(button => {
+        button.addEventListener("click", handleLevelSelect);
     });
-  });
-});
+}
+
+// --- Level Selection Handler ---
+function handleLevelSelect(e) {
+    const selectedButton = e.currentTarget;
+    seconds = parseInt(selectedButton.dataset.seconds);
+    const levelName = selectedButton.value.charAt(0).toUpperCase() + selectedButton.value.slice(1);
+    
+    // Set initial timer and message
+    timerValue.textContent = seconds;
+    levelMsg.textContent = `Level: ${levelName} | Time per word: ${seconds}s`;
+
+    // Hide start screen and enable input
+    startScreen.classList.add("hidden");
+    inputField.removeAttribute("disabled");
+    inputField.focus();
+
+    // Start the game flow
+    setupGameWords();
+    displayNextWord();
+    inputField.addEventListener("input", checkWord);
+}
+
+// --- Setup Words on Screen ---
+function setupGameWords() {
+    allWordsContainer.innerHTML = '';
+    wordsCopy.forEach(word => {
+        const span = document.createElement("span");
+        span.textContent = word;
+        allWordsContainer.appendChild(span);
+    });
+}
+
+// --- Display Next Word ---
+function displayNextWord() {
+    if (wordsCopy.length > 0) {
+        // Choose a random word from the remaining words
+        currentWordIndex = Math.floor(Math.random() * wordsCopy.length);
+        wordDisplay.textContent = wordsCopy[currentWordIndex];
+        
+        // Restart the timer
+        clearInterval(countDownInterval);
+        timerValue.textContent = seconds;
+        countDownInterval = setInterval(countDown, 1000);
+    } else {
+        // Game is completed
+        gameSuccess();
+    }
+}
+
+// --- Countdown Function ---
+function countDown() {
+    timerValue.textContent--;
+    
+    if (timerValue.textContent === "0") {
+        clearInterval(countDownInterval);
+        
+        // If timer runs out, it's a Game Over
+        gameOver("Time's Up!");
+    }
+}
+
+// --- Check Word on Input ---
+function checkWord() {
+    const typedValue = inputField.value.trim();
+    const currentWord = wordDisplay.textContent.trim();
+
+    if (typedValue === currentWord) {
+        clearInterval(countDownInterval);
+        score++;
+        scoreCurrent.textContent = score;
+        
+        // Visually mark word as done in the 'all-words' section
+        const wordSpans = allWordsContainer.querySelectorAll("span");
+        wordSpans.forEach(span => {
+            if (span.textContent === currentWord) {
+                span.style.textDecoration = 'line-through';
+                span.style.opacity = '0.5';
+            }
+        });
+
+        // Remove the word from the active list
+        wordsCopy.splice(currentWordIndex, 1);
+        
+        // Clear input and get next word
+        inputField.value = "";
+        displayNextWord();
+    }
+}
+
+// --- Game Over State ---
+function gameOver(reason) {
+    inputField.setAttribute("disabled", true);
+    wordDisplay.textContent = "";
+    resultMessage.classList.add("game-over-msg");
+    resultMessage.textContent = `Game Over! ${reason}. You scored ${score} out of ${arrOfWords.length}.`;
+    tryAgainBtn.classList.remove("hidden");
+}
+
+// --- Game Success State ---
+function gameSuccess() {
+    inputField.setAttribute("disabled", true);
+    wordDisplay.textContent = "";
+    resultMessage.classList.add("success-msg");
+    resultMessage.textContent = `Success! You finished all words in time! Your score is ${score} out of ${arrOfWords.length}.`;
+    tryAgainBtn.classList.remove("hidden");
+}
+
+
+// --- Start the Application ---
+document.addEventListener("DOMContentLoaded", init);
