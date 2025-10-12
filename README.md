@@ -8,7 +8,7 @@ A fast, fun, and responsive typing game built to help users improve their typing
 * **Sleek UI/UX:** High-contrast dark theme with a focus on readability and modern design (using a monospace font, perfect for typing).
 * **Responsive Layout:** Fully functional on desktop, tablets, and mobile devices.
 * **Real-time Feedback:** Instantly tracks your score and displays the next upcoming words.
-* **Anti-Cheating:** Disables the ability to paste text into the input field.
+* **No-copy:** Disables the ability to paste text into the input field.
 
 ---
 
