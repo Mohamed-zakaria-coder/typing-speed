@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Typing Speed Test">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8" />
+      <stop offset="1" stop-color="#22d3ee" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0b1220" />
+  <rect x="4" y="4" width="56" height="56" rx="13" fill="url(#bg)" />
+  <path
+    d="M35.2 10 18 34.8h12.4L27.6 54 46 28.6H33.6L35.2 10Z"
+    fill="#062b3d"
+  />
+</svg>

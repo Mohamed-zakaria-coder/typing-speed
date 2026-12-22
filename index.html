@@ -1,64 +1,253 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <link rel="icon" type="image/png" href="speed.jpg">
-        <title>Modern Typing Game</title>
-        <link rel="stylesheet" href="style.css">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
-    </head>
-    <body>
-        <div class="wrapper">
-            <header class="game-header">
-                <h1>Typing Speed Test</h1>
-            </header>
-            
-            <main class="game-container">
-                <div class="overlay start-screen">
-                    <h2 class="overlay-title">Improve Your Typing!</h2>
-                    <p class="overlay-text">Select a difficulty level to begin.</p>
-                    <div class="choose-level">
-                        <button value="easy" data-num="0" data-seconds="6">Easy (6s)</button>
-                        <button value="normal" data-num="1" data-seconds="4">Normal (4s)</button>
-                        <button value="hard" data-num="2" data-seconds="2">Hard (2s)</button>
-                    </div>
-                </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1220" />
+    <meta
+      name="description"
+      content="Test your typing speed with 27 programming words. Three difficulty levels, per-letter feedback, WPM and accuracy results, no sign-up."
+    />
+    <title>Typing Speed Test — Programming Words</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-                <div class="level-msg-box">
-                    <p class="level-msg">Select a level to start.</p>
-                </div>
-                
-                <div class="word-area">
-                    <div class="word"></div>
-                </div>
-                
-                <input type="text" placeholder="Start typing here...">
-                
-                <div class="all-words">
-                    </div>
-                
-                <div class="timer-score">
-                    <div class="score">
-                        Score: <span class="score-current">0</span> / <span class="score-total">0</span>
-                    </div>
-                    <div class="timer">
-                        Time: <span class="timer-value">0</span>s
-                    </div>
-                </div>
-                
-                <div class="message-box">
-                    <p class="game-result"></p>
-                    <button class="try-again-btn hidden">Try Again</button>
-                </div>
-            </main>
-            
-            <footer class="game-footer">
-                </footer>
-        </div>
-        <script src="./typing.js"></script>
-    </body>
+    <div class="site-bg" aria-hidden="true">
+      <div class="bg-grid"></div>
+      <div class="bg-glow bg-glow-one"></div>
+      <div class="bg-glow bg-glow-two"></div>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="Typing Speed Test — home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path
+              d="M13.2 2 4.6 13.4h6.2L10 22l8.8-11.6h-6.2L13.2 2Z"
+              fill="currentColor"
+            />
+          </svg>
+        </span>
+        <span class="brand-name">Typing<span>Speed</span></span>
+      </a>
+      <span class="header-note">27 words · 3 levels</span>
+    </header>
+
+    <main id="main" class="app-main">
+      <div class="app-card">
+        <!-- Start -->
+        <section
+          class="view start-view"
+          id="start-view"
+          aria-labelledby="start-title"
+        >
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Typing practice
+          </p>
+          <h1 id="start-title">
+            How fast can you <span class="accent">type</span>?
+          </h1>
+          <p class="lead">
+            Type each programming word before the timer runs out. Capital
+            letters don't matter — speed and accuracy do.
+          </p>
+
+          <div
+            class="difficulty-grid"
+            role="group"
+            aria-label="Choose a difficulty"
+          >
+            <button
+              class="difficulty-card"
+              type="button"
+              data-difficulty="easy"
+            >
+              <span class="difficulty-top">
+                <span class="difficulty-name">Easy</span>
+                <span class="difficulty-time">6s</span>
+              </span>
+              <span class="difficulty-desc">A relaxed pace to warm up.</span>
+              <span class="difficulty-best" data-best="easy"
+                >No personal best yet</span
+              >
+            </button>
+
+            <button
+              class="difficulty-card"
+              type="button"
+              data-difficulty="normal"
+            >
+              <span class="difficulty-top">
+                <span class="difficulty-name">Normal</span>
+                <span class="difficulty-time">4s</span>
+              </span>
+              <span class="difficulty-desc">A steady pace for daily practice.</span>
+              <span class="difficulty-best" data-best="normal"
+                >No personal best yet</span
+              >
+            </button>
+
+            <button
+              class="difficulty-card"
+              type="button"
+              data-difficulty="hard"
+            >
+              <span class="difficulty-top">
+                <span class="difficulty-name">Hard</span>
+                <span class="difficulty-time">2s</span>
+              </span>
+              <span class="difficulty-desc">Quick words, quicker fingers.</span>
+              <span class="difficulty-best" data-best="hard"
+                >No personal best yet</span
+              >
+            </button>
+          </div>
+
+          <p class="start-hint">
+            27 words per round · Best scores saved on this device
+          </p>
+        </section>
+
+        <!-- Game -->
+        <section
+          class="view game-view"
+          id="game-view"
+          aria-labelledby="game-title"
+          hidden
+        >
+          <h2 class="sr-only" id="game-title">Typing round</h2>
+
+          <div class="game-topbar">
+            <span class="difficulty-badge" id="game-difficulty">Normal</span>
+            <div class="timer" id="timer" role="timer" aria-live="off">
+              <span
+                class="timer-fill"
+                id="timer-fill"
+                aria-hidden="true"
+              ></span>
+              <svg
+                class="timer-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="12" cy="13" r="8" />
+                <path d="M12 9v4l2.5 2.5M9 2h6" />
+              </svg>
+              <span class="timer-value" id="timer-value">4s</span>
+            </div>
+          </div>
+
+          <div
+            class="progress-track"
+            id="progress-track"
+            role="progressbar"
+            aria-label="Words completed"
+            aria-valuemin="0"
+            aria-valuemax="27"
+            aria-valuenow="0"
+          >
+            <span class="progress-fill" id="progress-fill"></span>
+          </div>
+
+          <div class="game-subbar">
+            <span>
+              Word <strong id="word-number">1</strong> of
+              <span id="word-total">27</span>
+            </span>
+            <span>
+              Score <strong id="score-value">0</strong> /
+              <span id="score-total">27</span>
+            </span>
+          </div>
+
+          <div class="word-stage" id="word-stage">
+            <p class="word-label">Type this word</p>
+            <div class="word" id="target-word"></div>
+          </div>
+
+          <label class="sr-only" for="type-input"
+            >Type the word shown above</label
+          >
+          <input
+            class="type-input"
+            id="type-input"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+            placeholder="Start typing…"
+            aria-describedby="input-hint"
+            disabled
+          />
+          <p class="input-hint" id="input-hint">
+            The next word appears automatically when you match it.
+          </p>
+          <p class="sr-status" id="live-status" aria-live="polite"></p>
+        </section>
+
+        <!-- Result -->
+        <section
+          class="view result-view"
+          id="result-view"
+          aria-labelledby="result-title"
+          hidden
+        >
+          <p class="eyebrow" id="result-eyebrow">Round complete</p>
+          <h2 class="result-title" id="result-title" tabindex="-1">
+            Round complete!
+          </h2>
+          <p class="result-message" id="result-message"></p>
+
+          <div class="result-stats">
+            <div class="result-stat result-stat-hero">
+              <span class="stat-label">WPM</span>
+              <strong id="result-wpm">0</strong>
+            </div>
+            <div class="result-stat">
+              <span class="stat-label">Accuracy</span>
+              <strong id="result-accuracy">0%</strong>
+            </div>
+            <div class="result-stat">
+              <span class="stat-label">Score</span>
+              <strong id="result-score">0 / 27</strong>
+            </div>
+          </div>
+
+          <p class="result-best" id="result-best" hidden>
+            New personal best!
+          </p>
+
+          <div class="result-actions">
+            <button class="btn btn-primary" id="retry-btn" type="button">
+              Try again
+            </button>
+            <button class="btn btn-ghost" id="change-btn" type="button">
+              Change difficulty
+            </button>
+          </div>
+          <p class="sr-status" id="result-status" aria-live="polite"></p>
+        </section>
+      </div>
+    </main>
+
+    <script src="./typing.js"></script>
+  </body>
 </html>
